@@ -33,12 +33,12 @@ func main() {
 		log.Fatalf("alertbot: %v", err)
 	}
 
-	prettyPrint(os.Stdout, cfg, rules, time.Now())
+	prettyPrint(os.Stdout, cfg, rules, time.Now().Truncate(time.Second))
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	runner := cron.New(cron.WithLogger(cron.DefaultLogger))
+	runner := cron.New()
 	nameFromEntry := map[cron.EntryID]string{}
 	entryFromName := map[string]cron.EntryID{}
 	for name, rule := range rules {
